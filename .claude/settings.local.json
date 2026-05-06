@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go build:*)",
+      "Bash(timeout 3 go run:*)",
+      "Bash(grep:*)"
+    ]
+  }
+}
