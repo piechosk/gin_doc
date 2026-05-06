@@ -60,7 +60,7 @@ func main() {
 	if err := generateOpenAPIDoc(registry.Routes(), ".", "docs/swagger.json"); err != nil {
 		log.Printf("生成 OpenAPI 文档失败: %v", err)
 	} else {
-		fmt.Println("OpenAPI 文档已生成: docs/swagger.yaml")
+		fmt.Println("OpenAPI 文档已生成: docs/swagger.json")
 	}
 
 	r.Run(":8089")
