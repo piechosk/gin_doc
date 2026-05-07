@@ -213,6 +213,13 @@ func WrapHandlerForParams[Req any, Resp any](fn func(*gin.Context, Req) (Resp, e
 // BindParams 从 path/form 标签解析参数（支持 string/int/bool 等）
 func BindParams(c *gin.Context, ptr interface{}) error {
 	v := reflect.ValueOf(ptr).Elem()
+	// 若 Req 本身是指针类型（如 *dto.GetUserReq），逐层解引用并按需分配
+	for v.Kind() == reflect.Ptr {
+		if v.IsNil() {
+			v.Set(reflect.New(v.Type().Elem()))
+		}
+		v = v.Elem()
+	}
 	t := v.Type()
 	for i := 0; i < t.NumField(); i++ {
 		field := t.Field(i)
