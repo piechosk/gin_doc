@@ -29,7 +29,7 @@ func SwaggerConfig(context *gin.Context) {
 
 func main() {
 	r := gin.Default()
-	r.Static("doc", "./static")
+	r.Static("doc", "./static/knife")
 
 	//添加swagger路由
 	r.GET("/v3/api-docs/swagger-config", SwaggerConfig)
